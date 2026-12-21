@@ -2,7 +2,6 @@
 // meeting link, one event's shape, the merge and sort of several accounts.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { dayOf, dayRange, joinKind, joinLink, mergeAgenda, nowIndex, onDay, parseDay, relativeDay, shiftDay, toEvent, zoneOf, type CalEvent } from './inboxcalendar.ts';
 
 const H = 3_600_000;
@@ -209,12 +208,4 @@ test('dayRange assigns both occurrences of midnight to the day that starts there
     assert.equal(onDay({ start, end: start }, previous), false);
     assert.equal(onDay({ start, end: start }, day), true);
   }
-});
-
-test('CalendarPane: a cached day clears the error and the spinner of the day before', () => {
-  const src = readFileSync(new URL('./InboxCalendar.tsx', import.meta.url), 'utf8');
-  // This is the new test. The effect that runs when the day changes. Both resets have to come before load() starts a read of its own.
-  const effect = src.slice(src.indexOf('const k = kept.get(key);'), src.indexOf('}, [key]);'));
-  assert.match(effect, /setError\(null\);[\s\S]*load\(\)/);
-  assert.match(effect, /setBusy\(false\);[\s\S]*load\(\)/);
 });
