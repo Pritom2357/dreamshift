@@ -57,6 +57,9 @@ export function CalendarPane({ day, setDay, now, full, onClose, onChannels }: { 
   useEffect(() => {
     const k = kept.get(key);
     setData(k?.v ?? null);
+    // the next 2 lines are the fix. just resetting the values.
+    setError(null);
+    setBusy(false);
     if (!k || Date.now() - k.at > KEEP_MS) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
